@@ -115,6 +115,32 @@ def test_cross_format_preview_to_a_new_address_without_the_token_is_blocked(monk
     assert calls == []
 
 
+def test_grimmory_test_to_a_new_address_without_the_password_is_blocked(monkeypatch):
+    """The Grimmory test signs in at the form's address, so the saved password stays home."""
+    from shelfmark.core import library_index
+
+    _stored_config(
+        monkeypatch,
+        {
+            "GRIMMORY_URL": "http://grimmory.example:6060",
+            "GRIMMORY_USERNAME": "reader",
+            "GRIMMORY_PASSWORD": "saved-password",
+        },
+    )
+    calls: list[object] = []
+    monkeypatch.setattr(library_index, "test_connection", lambda *args: calls.append(args))
+
+    result = execute_action(
+        "general",
+        "test_grimmory_library",
+        {"GRIMMORY_URL": "http://other.example:6060", "GRIMMORY_PASSWORD": ""},
+    )
+
+    assert result["success"] is False
+    assert "Enter it again" in result["message"]
+    assert calls == []
+
+
 @pytest.mark.parametrize("secret_value", MISSING_SECRET_VALUES)
 def test_blank_or_non_text_api_key_is_treated_as_missing(monkeypatch, secret_value):
     """A whitespace-only or non-string key is discarded by the callback, so it is missing."""

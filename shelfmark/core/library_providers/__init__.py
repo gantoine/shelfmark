@@ -31,7 +31,7 @@ class LibraryEntry:
     # Series and author words. Shelf titles often bake these in ("Alex Cross 25:
     # Cross Kill"), so the matcher must not read them as naming a different work.
     context_tokens: frozenset[str] = frozenset()
-    # The item's id in its own library (a Calibre book id, an Audiobookshelf item id)
+    # The item's id in its own library (a Calibre or Grimmory book id, an Audiobookshelf item id)
     # and the title as the library shows it. The ownership check never reads these;
     # the cross-format markers use them to name each copy of a work held in both
     # libraries and to address the write back.
@@ -87,5 +87,6 @@ def all_providers(overrides: Mapping[str, Any] | None = None) -> list[LibraryPro
     """
     from shelfmark.core.library_providers.audiobookshelf import AudiobookshelfLibrary
     from shelfmark.core.library_providers.calibre import CalibreLibrary
+    from shelfmark.core.library_providers.grimmory import GrimmoryLibrary
 
-    return [CalibreLibrary(overrides), AudiobookshelfLibrary(overrides)]
+    return [CalibreLibrary(overrides), GrimmoryLibrary(overrides), AudiobookshelfLibrary(overrides)]

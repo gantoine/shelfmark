@@ -401,6 +401,13 @@ def _test_calibre_library(current_values: dict[str, Any] | None = None) -> dict[
     return library_index.test_connection("calibre", current_values)
 
 
+def _test_grimmory_library(current_values: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Action-button callback: sign in to Grimmory and count the ebooks."""
+    from shelfmark.core import library_index
+
+    return library_index.test_connection("grimmory", current_values)
+
+
 def _test_audiobookshelf_library(current_values: dict[str, Any] | None = None) -> dict[str, Any]:
     """Action-button callback: read the Audiobookshelf libraries and count the items."""
     from shelfmark.core import library_index
@@ -477,6 +484,47 @@ def general_settings() -> list[SettingsField]:
             label="Test Calibre library",
             description="Check that Shelfmark can read the Calibre database and count the books.",
             callback=_test_calibre_library,
+        ),
+        CheckboxField(
+            key="LIBRARY_CHECK_GRIMMORY_ENABLED",
+            label="Mark books already in your Grimmory library",
+            description=(
+                "Ask your Grimmory (formerly Booklore) server which ebooks you already own, so "
+                "synced and automatic downloads skip them. Read only, nothing is written to "
+                "Grimmory."
+            ),
+            default=False,
+        ),
+        TextField(
+            key="GRIMMORY_URL",
+            label="Grimmory URL",
+            description=(
+                "Base URL reachable from the Shelfmark container (not the public URL), e.g. "
+                "http://grimmory:6060."
+            ),
+            placeholder="http://grimmory:6060",
+        ),
+        TextField(
+            key="GRIMMORY_USERNAME",
+            label="Grimmory Username",
+            description="A Grimmory account that can see the libraries to check. Read access is enough.",
+        ),
+        PasswordField(
+            key="GRIMMORY_PASSWORD",
+            label="Grimmory Password",
+            description="Password for that account. Grimmory has no API tokens, so Shelfmark signs in.",
+        ),
+        TextField(
+            key="GRIMMORY_LIBRARY_IDS",
+            label="Grimmory Library IDs (optional)",
+            description="Comma-separated library IDs to check. Leave blank for every library.",
+            placeholder="Blank = all libraries",
+        ),
+        ActionButton(
+            key="test_grimmory_library",
+            label="Test Grimmory library",
+            description="Check that Shelfmark can sign in to Grimmory and count the ebooks.",
+            callback=_test_grimmory_library,
         ),
         CheckboxField(
             key="LIBRARY_CHECK_AUDIOBOOKSHELF_ENABLED",

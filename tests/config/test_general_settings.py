@@ -39,3 +39,32 @@ def test_the_audiobookshelf_test_button_checks_the_unsaved_form_values(monkeypat
 
     assert result["success"] is True
     assert seen["call"] == ("audiobookshelf", form)
+
+
+def test_the_grimmory_library_check_is_off_by_default():
+    fields = _fields()
+
+    assert fields["LIBRARY_CHECK_GRIMMORY_ENABLED"].default is False
+    assert fields["GRIMMORY_URL"].placeholder
+    assert fields["GRIMMORY_PASSWORD"].key == "GRIMMORY_PASSWORD"
+    assert fields["test_grimmory_library"].callback is not None
+
+
+def test_the_grimmory_test_button_checks_the_unsaved_form_values(monkeypatch):
+    seen = {}
+
+    def _fake_test_connection(provider_name, current_values):
+        seen["call"] = (provider_name, current_values)
+        return {"success": True, "message": "Grimmory at http://grimmory:6060: indexed 3 item(s)."}
+
+    monkeypatch.setattr("shelfmark.core.library_index.test_connection", _fake_test_connection)
+    form = {
+        "GRIMMORY_URL": "http://grimmory:6060",
+        "GRIMMORY_USERNAME": "reader",
+        "GRIMMORY_PASSWORD": "p",
+    }
+
+    result = settings_registry.execute_action("general", "test_grimmory_library", form)
+
+    assert result["success"] is True
+    assert seen["call"] == ("grimmory", form)

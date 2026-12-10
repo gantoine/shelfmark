@@ -21,6 +21,26 @@ database directly. No HTTP call, no API token, and nothing is ever written back.
 A result that matches the library then carries a badge in the card, list and compact views,
 and in the details dialog.
 
+## Grimmory
+
+Shelfmark signs in to a Grimmory server (formerly Booklore) and reads the title, authors,
+series and ISBNs of every book over its REST API. Nothing is written back.
+
+1. In **Settings, General**, turn on **Mark books already in your Grimmory library**.
+2. Set **Grimmory URL** to an address the Shelfmark container can reach, for example
+   `http://grimmory:6060`.
+3. Enter a **Grimmory Username** and **Grimmory Password**. Grimmory's API has no tokens, so
+   Shelfmark signs in on each read. An account that can see the libraries is enough; it does
+   not need upload or edit permissions.
+4. Leave **Grimmory Library IDs** blank to check every library, or list the IDs to check
+   (comma separated), for example to leave out a comics library.
+5. Press **Test Grimmory library**. It reports how many ebooks it indexed, using the values on
+   the form, so it works before you save.
+
+Physical books, and books whose only file is an audiobook, are not counted: the check answers
+whether you already have the ebook. Grimmory's book list carries ISBNs but not the Hardcover
+or Goodreads ids it keeps per book, so a match is made by ISBN or by title and author.
+
 ## Audiobookshelf
 
 Shelfmark asks the Audiobookshelf server over its REST API for the title, author, ISBN and
@@ -62,11 +82,11 @@ Sequels and other near-miss titles fail the title rule; the same title by a diff
   enabled library cannot be read and has not been read before, the sync cycle is skipped and
   the request stays pending until the next one. A library that listed items a moment ago and
   now lists none is treated as unreadable too, not as an emptied shelf.
-- **Results are cached** for ten minutes, and refreshed early when the database file
+- **Results are cached** for ten minutes, and refreshed early when the Calibre database file
   changes, so a large library costs one read rather than one per search.
-- **Each library answers for its own format.** Calibre holds ebooks and Audiobookshelf holds
-  audiobooks, so an ebook result is only checked against Calibre and an audiobook against
-  Audiobookshelf. The provider interface in `shelfmark/core/library_providers/` takes more libraries: add a
+- **Each library answers for its own format.** Calibre and Grimmory hold ebooks and Audiobookshelf
+  holds audiobooks, so an ebook result is checked against Calibre and Grimmory (owned in
+  either counts) and an audiobook against Audiobookshelf. The provider interface in `shelfmark/core/library_providers/` takes more libraries: add a
   module with the `LibraryProvider` shape and list it in `all_providers()`. Nothing above
   that function knows which libraries exist.
 - **Badges show the format.** Search results (card, list and compact views) and the details

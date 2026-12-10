@@ -32,6 +32,10 @@ ACTION_SECRET_DESTINATIONS: dict[tuple[str, str], tuple[tuple[str, ...], tuple[s
         ("AUDIOBOOKSHELF_TOKEN",),
         ("AUDIOBOOKSHELF_URL",),
     ),
+    ("general", "test_grimmory_library"): (
+        ("GRIMMORY_PASSWORD",),
+        ("GRIMMORY_URL",),
+    ),
     ("general", "preview_cross_format_tags"): (
         ("AUDIOBOOKSHELF_TOKEN",),
         ("AUDIOBOOKSHELF_URL",),

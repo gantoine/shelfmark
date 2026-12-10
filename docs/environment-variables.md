@@ -311,6 +311,11 @@ Consecutive failed Tor watchdog probes before the container is reset. 2 tolerate
 | `AUDIOBOOK_LIBRARY_URL` | Adds a separate navigation button for your audiobook library (Audiobookshelf, Plex, etc). When both URLs are set, icons are shown instead of text. | string | _none_ |
 | `LIBRARY_CHECK_CALIBRE_ENABLED` | Read the Calibre metadata.db and mark search results you already own, so you do not download a second copy. Read only, nothing is written to the library. | boolean | `false` |
 | `CALIBRE_LIBRARY_DB_PATH` | Path to metadata.db as seen from inside the Shelfmark container. Mount the Calibre library folder read-only, e.g. /path/to/calibre-library:/calibre-library:ro. | string | `/calibre-library/metadata.db` |
+| `LIBRARY_CHECK_GRIMMORY_ENABLED` | Ask your Grimmory (formerly Booklore) server which ebooks you already own, so synced and automatic downloads skip them. Read only, nothing is written to Grimmory. | boolean | `false` |
+| `GRIMMORY_URL` | Base URL reachable from the Shelfmark container (not the public URL), e.g. http://grimmory:6060. | string | _none_ |
+| `GRIMMORY_USERNAME` | A Grimmory account that can see the libraries to check. Read access is enough. | string | _none_ |
+| `GRIMMORY_PASSWORD` | Password for that account. Grimmory has no API tokens, so Shelfmark signs in. | string (secret) | _none_ |
+| `GRIMMORY_LIBRARY_IDS` | Comma-separated library IDs to check. Leave blank for every library. | string | _none_ |
 | `LIBRARY_CHECK_AUDIOBOOKSHELF_ENABLED` | Ask your Audiobookshelf server which audiobooks you already own, so synced and automatic downloads skip them. Read only, nothing is written to Audiobookshelf. | boolean | `false` |
 | `AUDIOBOOKSHELF_URL` | Base URL reachable from the Shelfmark container (not the public URL). Often the host LAN IP, e.g. http://10.0.0.91:13378. | string | _none_ |
 | `AUDIOBOOKSHELF_TOKEN` | API token from Audiobookshelf (Settings > Users > your user > API Token). | string (secret) | _none_ |
@@ -367,6 +372,51 @@ Path to metadata.db as seen from inside the Shelfmark container. Mount the Calib
 
 - **Type:** string
 - **Default:** `/calibre-library/metadata.db`
+
+#### `LIBRARY_CHECK_GRIMMORY_ENABLED`
+
+**Mark books already in your Grimmory library**
+
+Ask your Grimmory (formerly Booklore) server which ebooks you already own, so synced and automatic downloads skip them. Read only, nothing is written to Grimmory.
+
+- **Type:** boolean
+- **Default:** `false`
+
+#### `GRIMMORY_URL`
+
+**Grimmory URL**
+
+Base URL reachable from the Shelfmark container (not the public URL), e.g. http://grimmory:6060.
+
+- **Type:** string
+- **Default:** _none_
+
+#### `GRIMMORY_USERNAME`
+
+**Grimmory Username**
+
+A Grimmory account that can see the libraries to check. Read access is enough.
+
+- **Type:** string
+- **Default:** _none_
+
+#### `GRIMMORY_PASSWORD`
+
+**Grimmory Password**
+
+Password for that account. Grimmory has no API tokens, so Shelfmark signs in.
+
+- **Type:** string (secret)
+- **Default:** _none_
+
+#### `GRIMMORY_LIBRARY_IDS`
+
+**Grimmory Library IDs (optional)**
+
+Comma-separated library IDs to check. Leave blank for every library.
+
+- **Type:** string
+- **Default:** _none_
 
 #### `LIBRARY_CHECK_AUDIOBOOKSHELF_ENABLED`
 
